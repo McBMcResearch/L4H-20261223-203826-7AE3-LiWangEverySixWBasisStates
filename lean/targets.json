@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-203826-7AE3-LiWangEverySixWBasisStates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411",
+      "source": {
+        "revision": "9035939dd04823b6caef6eacbe7317527745f639",
+        "path": "README.md",
+        "sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 p. 8, second assertion after the three-qubit table",
+        "prior_credit": "Li and Wang stated the universal assertion. The confirmed counterexample is constructed from the actual signed source columns and acts on the last two qubits."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality.",
+          "title": "Universal six-state claim for the three-qubit W basis",
+          "value": "Check the literal universal assertion against the projective counterexample on the final two qubits."
+        },
+        "zh": {
+          "statement": "固定三比特 W 基每个六元素子集均具有最强非定域性。",
+          "title": "三量子比特广义 W 基的任意六态断言",
+          "value": "按原文全称量词，核验最后两量子比特的投影测量反例。"
+        }
+      }
+    }
+  }
 }
