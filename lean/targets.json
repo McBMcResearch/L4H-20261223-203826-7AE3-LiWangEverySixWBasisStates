@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411",
-      "source": {
-        "revision": "9035939dd04823b6caef6eacbe7317527745f639",
-        "path": "README.md",
-        "sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
-        "authors": [
-          "Mao-Sheng Li",
-          "Yan-Ling Wang"
-        ],
-        "locator": "§5 p. 8, second assertion after the three-qubit table",
-        "prior_credit": "Li and Wang stated the universal assertion. The confirmed counterexample is constructed from the actual signed source columns and acts on the last two qubits."
-      },
       "reading": {
         "en": {
           "statement": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality.",
@@ -36,7 +23,44 @@
           "title": "三量子比特广义 W 基的任意六态断言",
           "value": "按原文全称量词，核验最后两量子比特的投影测量反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+        "correspondence": {
+          "conclusion": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality.",
+          "correspondence": "The original positive universal proposition is kept verbatim in meaning. The form records a source assertion, and the separate exact counterexample refutes it.",
+          "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+          "hypotheses": "The columns are the Pauli-sum W basis of the paper. Strongest nonlocality tests both sides of every bipartition.",
+          "reviewer": "site-review-cXXWDK2sQqo_I44ZVPVOF84uIborWCfxVFY_657eEvU",
+          "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+          "source_statement": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality."
+        },
+        "dependencies": "Strict local kernel disproof and a physical nonscalar effect from the printed table. Hosted verification remains pending.",
+        "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+        "evidence": {
+          "audit_sha256": "1da25aecf7a885a6e8c9d8904182cc3e1aa182ae0e29c21429cf57b8870c2893",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c758301932d77d1ed5e953afa5f0a330363198002c2858b142319bb4ecb358e"
+        },
+        "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+        "preparer": "site-publication-9035939dd04823b6caef6eacbe7317527745f639",
+        "reviewer": "site-review-cXXWDK2sQqo_I44ZVPVOF84uIborWCfxVFY_657eEvU",
+        "source_sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
+        "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411"
+      },
+      "source": {
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 p. 8, second assertion after the three-qubit table",
+        "path": "README.md",
+        "prior_credit": "Li and Wang stated the universal assertion. The confirmed counterexample is constructed from the actual signed source columns and acts on the last two qubits.",
+        "revision": "9035939dd04823b6caef6eacbe7317527745f639",
+        "sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560"
+      },
+      "state": "ready",
+      "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411"
     }
   }
 }
