@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The fixed three-qubit domain has four-dimensional complements and exactly twenty-eight six-subsets. The predicate covers each without imposing a special choice of cut.",
+      "clause": "s5-04",
+      "conclusion": "Only scalar matrices may have vanishing off-diagonal overlaps. The ordered-pair constraints are closed under adjoints; a nonscalar solution gives a nonscalar Hermitian part or imaginary part that can be shifted and scaled into a positive effect.",
+      "definitions": "The signed one-bit flips produce the source table, and the three nested sums calculate the off-diagonal matrix element of identity on k tensored with the complement effect.",
+      "dependencies": "Theorem 3(b) on p. 5 equates the rank condition on all maximal complements with strongest nonlocality. Positive effects are recovered from the general matrix kernel as above.",
+      "hypotheses": "Cardinality six excludes empty and smaller families; Finset membership gives distinct labels. Orthogonality of distinct columns follows from the printed Pauli anticommutation in Lemma 3.",
+      "nonvacuity": "The exact six-label counterexample uses source labels one, two, three, five, six and seven; on the last two qubits a positive nonscalar matrix annihilates every off-diagonal overlap.",
+      "quantifiers": "Every six-element set of three-bit labels is quantified. For each deleted singleton k the test is universal over all four-by-four complex matrices.",
+      "scope_and_credit": "The universal six-state assertion occurs immediately after the rank report on p. 8. It is preserved verbatim as a source assertion, including its possibility of refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c758301932d77d1ed5e953afa5f0a330363198002c2858b142319bb4ecb358e",
+  "repository": "lean4human/L4H-20261223-203826-7AE3-LiWangEverySixWBasisStates",
+  "reviewer_operation": "site-review-cXXWDK2sQqo_I44ZVPVOF84uIborWCfxVFY_657eEvU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact six-state assertion is universal over subsets of the eight fixed columns and over a possible orthogonality-preserving effect on each complement. Its matrix predicate is equivalent to the physical strongest-nonlocality condition by the ordered-pair constraints and source Theorem 3(b).",
+  "source_digest": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
+  "target_id": "proposition"
+}
