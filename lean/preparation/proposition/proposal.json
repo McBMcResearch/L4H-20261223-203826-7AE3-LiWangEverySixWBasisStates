@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "any its subset with 6 elements",
+      "id": "s5-04",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9035939dd04823b6caef6eacbe7317527745f639",
+  "reading": {
+    "en": {
+      "contribution": "Check the literal universal assertion against the projective counterexample on the final two qubits.",
+      "credit": "Li and Wang stated the universal six-subset claim. The local counterexample uses the actual signed source basis and a projective measurement on its last two qubits.",
+      "motivation": "The paper asserts universal stability in the literal six-column case. The printed basis has a counterexample.",
+      "statement": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality.",
+      "title": "Universal six-state claim for the three-qubit W basis"
+    },
+    "zh": {
+      "contribution": "按原文全称量词，核验最后两量子比特的投影测量反例。",
+      "credit": "Li 与 Wang 提出任意六态断言；本地反例使用原文符号及最后两个量子比特上的投影测量。",
+      "motivation": "原文断言任意六列均稳定，所印基中存在反例。",
+      "statement": "固定三比特 W 基每个六元素子集均具有最强非定域性。",
+      "title": "三量子比特广义 W 基的任意六态断言"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE3-LiWangEverySixWBasisStates",
+  "review_scope": {
+    "boundary_cases": "The candidate fixes the signed basis and exact physical bit order.",
+    "correspondence": {
+      "conclusion": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality.",
+      "correspondence": "The original positive universal proposition is kept verbatim in meaning. The form records a source assertion, and the separate exact counterexample refutes it.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "The columns are the Pauli-sum W basis of the paper. Strongest nonlocality tests both sides of every bipartition.",
+      "reviewer": "site-review-cXXWDK2sQqo_I44ZVPVOF84uIborWCfxVFY_657eEvU",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "Every six-element subset of the fixed three-qubit W basis has strongest nonlocality."
+    },
+    "dependencies": "Strict local kernel disproof and a physical nonscalar effect from the printed table. Hosted verification remains pending.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-9035939dd04823b6caef6eacbe7317527745f639",
+    "reviewer": "site-review-cXXWDK2sQqo_I44ZVPVOF84uIborWCfxVFY_657eEvU",
+    "source_sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
+    "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 p. 8, second assertion after the three-qubit table",
+    "path": "README.md",
+    "prior_credit": "Li and Wang stated the universal assertion. The confirmed counterexample is constructed from the actual signed source columns and acts on the last two qubits.",
+    "revision": "9035939dd04823b6caef6eacbe7317527745f639",
+    "sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560"
+  },
+  "source_digest": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560",
+  "sources": {
+    "README.md": {
+      "sha256": "5683d35e3f70205827c65d57411683bdf375367a95d9c5a54a8c4c94e33cf560"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\nabbrev LiWangW_Label (n : ℕ) := Fin n → Bool\n\nabbrev LiWangW_BlockLabel (n : ℕ) (k : Fin n) := {j : Fin n // j ≠ k} → Bool\n\ndef LiWangW_insertBit {n : ℕ} (k : Fin n) (s : Bool) (u : LiWangW_BlockLabel n k) :\n    LiWangW_Label n := fun j => if h : j = k then s else u ⟨j, h⟩\n\ndef LiWangW_flipBit {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : LiWangW_Label n :=\n  fun i => if i = j then !(x i) else x i\n\ndef LiWangW_prefixWeight {n : ℕ} (j : Fin n) (x : LiWangW_Label n) : ℕ :=\n  (Finset.univ.filter fun i : Fin n => i < j ∧ x i = true).card\n\n/-- Unnormalized column of the signed Pauli sum in §5. -/\nnoncomputable def LiWangW_wColumn {n : ℕ} (x : LiWangW_Label n) (y : LiWangW_Label n) : ℂ :=\n  ∑ j : Fin n, if y = LiWangW_flipBit j x then (-1 : ℂ) ^ LiWangW_prefixWeight j x else 0\n\n/-- All matrix-unit coordinates of the physical operator E on the\ncomplement of k, tensored with the identity on k. -/\nnoncomputable def LiWangW_overlap {n : ℕ} (k : Fin n)\n    (E : Matrix (LiWangW_BlockLabel n k) (LiWangW_BlockLabel n k) ℂ)\n    (x y : LiWangW_Label n) : ℂ :=\n  ∑ s : Bool, ∑ u : LiWangW_BlockLabel n k, ∑ v : LiWangW_BlockLabel n k,\n    star (LiWangW_wColumn x (LiWangW_insertBit k s u)) * E u v *\n      LiWangW_wColumn y (LiWangW_insertBit k s v)\n\ndef LiWangW_strongestSubset {n : ℕ} (S : Finset (LiWangW_Label n)) : Prop :=\n  ∀ k : Fin n, ∀ E : Matrix (LiWangW_BlockLabel n k) (LiWangW_BlockLabel n k) ℂ,\n    (∀ x ∈ S, ∀ y ∈ S, x ≠ y → LiWangW_overlap k E x y = 0) →\n      ∃ lam : ℂ, ∀ u v : LiWangW_BlockLabel n k,\n        E u v = if u = v then lam else 0\n\n\n/-- Li–Wang, Quantum 7 (2023) 1101, §5 after the three-qubit W table:\nthe text asserts this universal statement for all six-element subsets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset (LiWangW_Label 3), S.card = 6 →\n    LiWangW_strongestSubset S\n",
+    "state": "preparing",
+    "target_digest": "4dfc4615fbfd6f321654aecafa469f8ac39d7d4fa7bac6d8eb6127da3515e411"
+  },
+  "target_id": "proposition"
+}
